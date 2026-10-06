@@ -63,6 +63,7 @@ struct account {
 	char *url, *url_encrypted;
 	char *username, *username_encrypted;
 	char *password, *password_encrypted;
+	char *totp, *totp_encrypted;
 	char *note, *note_encrypted;
 	char *last_touch, *last_modified_gmt;
 	bool pwprotect;

@@ -400,6 +400,10 @@ static struct account *account_parse(struct chunk *chunk, const unsigned char ke
 	skip(last_pwchange_gmt);
 	skip(created_gmt);
 	skip(vulnerable);
+	skip(pwch);
+	skip(breached);
+	skip(template);
+	entry_crypt(totp);
 
 	if (parsed->name[0] == 16)
 		parsed->name[0] = '\0';

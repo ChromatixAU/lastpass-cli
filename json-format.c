@@ -182,6 +182,7 @@ void account_to_json_field(struct account *account, struct json_field *obj)
 	json_add_string_field(obj, "fullname", account->fullname);
 	json_add_string_field(obj, "username", account->username);
 	json_add_string_field(obj, "password", account->password);
+	json_add_string_field(obj, "totp", account->totp);
 	json_add_string_field(obj, "last_modified_gmt", account->last_modified_gmt);
 	json_add_string_field(obj, "last_touch", account->last_touch);
 	if (account->share)

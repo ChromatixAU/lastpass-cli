@@ -489,6 +489,8 @@ int cmd_show(int argc, char **argv)
 				print_field(field_format, found, "Username", found->username);
 			if (strlen(found->password))
 				print_field(field_format, found, "Password", found->password);
+			if (strlen(found->totp))
+				print_field(field_format, found, "TOTP", found->totp);
 			if (strlen(found->url) && strcmp(found->url, "http://"))
 				print_field(field_format, found, "URL", found->url);
 			if (found->is_app) {
