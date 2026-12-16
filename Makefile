@@ -1,4 +1,8 @@
+ifeq ($(shell uname -s),Darwin)
+PREFIX ?= /usr/local
+else
 PREFIX ?= /usr
+endif
 MANDIR ?= $(PREFIX)/share/man
 BUILDDIR=build
 CMAKEMAKE=$(BUILDDIR)/Makefile
@@ -24,7 +28,7 @@ install: $(CMAKEMAKE)
 	$(MAKE) -C $(BUILDDIR) install
 
 test: $(CMAKEMAKE)
-	$(MAKE) -C $(BUILDDIR) lpass-test && $(MAKE) -C $(BUILDDIR) test
+	$(MAKE) -C $(BUILDDIR) lpass-test lpass-unit-test && $(MAKE) -C $(BUILDDIR) test
 
 uninstall: $(CMAKEMAKE)
 	$(MAKE) -C $(BUILDDIR) uninstall
