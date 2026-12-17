@@ -69,7 +69,7 @@ struct account {
 	char *note, *note_encrypted;
 	/* as field.value_undecrypted: the value is empty, not known to be empty */
 	bool name_undecrypted, group_undecrypted, url_undecrypted;
-	bool username_undecrypted, password_undecrypted, note_undecrypted;
+	bool username_undecrypted, password_undecrypted, note_undecrypted, totp_undecrypted;
 	char *last_touch, *last_modified_gmt;
 	bool pwprotect;
 	bool fav;

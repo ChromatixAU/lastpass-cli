@@ -111,6 +111,7 @@ void print_csv_field(struct account *account, const char *field_name,
 	OUTPUT_FIELD("url", account->url, is_last);
 	OUTPUT_FIELD("username", account->username, is_last);
 	OUTPUT_FIELD("password", account->password, is_last);
+	OUTPUT_FIELD("totp", account->totp, is_last);
 	OUTPUT_FIELD("extra", account->note, is_last);
 	OUTPUT_FIELD("name", account->name, is_last);
 	OUTPUT_FIELD("fav", bool_str(account->fav), is_last);
@@ -165,7 +166,7 @@ int cmd_export(int argc, char **argv)
 	enum blobsync sync = BLOB_SYNC_AUTO;
 	struct account *account;
 	const char *default_fields[] = {
-		"url", "username", "password", "extra",
+		"url", "username", "password", "totp", "extra",
 		"name", "grouping", "fav"
 	};
 
